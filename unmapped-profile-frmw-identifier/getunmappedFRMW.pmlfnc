@@ -1,0 +1,24 @@
+define function !!getunmappedFRMW(!tekProf is STRING) is ARRAY
+	!unmapFRMW = ARRAY()
+	!fwsColl = object collection()
+	!fwsColl.type(|FRMW|)
+	-- Using Filter :DISC (defined to identify ZONEs with STEEL models).
+	!frmwFilter = object expression(|:DISC of ZONE eq 'STEEL'|)
+	!fwsColl.filter(!frmwFilter)
+	!fws = !fwsColl.results()
+	!fws = !fws.evaluate(object block(|!fws[!evalindex].REF|))
+	
+	do !fw values !fws
+	   !panels = object collection()
+	   !panels.type(|PANE|)
+	   !panels.scope(!fw)
+	   -- :TEKLA_PROFILE contains Steel Profile used in Tekla Structures
+	   !panelFilter = object expression(|:TEKLA_PROFILE eq !tekProf|)
+	   !panels.filter(!panelFilter)
+	   !currPanels = !panels.results()
+	   if (!currpanels.size() neq 0) then
+			!unmapFRMW.append(!fw)
+	   endif
+	enddo
+	return !unmapFRMW
+endfunction

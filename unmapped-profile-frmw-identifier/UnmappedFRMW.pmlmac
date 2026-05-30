@@ -1,0 +1,14 @@
+!inputFile = object file(|C:\Temp\UnmappedProfiles.txt|)
+!unmappedProfiles = !inputFile.readFile()
+
+!fws = ARRAY()
+do !ump values !unmappedProfiles
+	!unmapFW = !!getunmappedFRMW(!ump)
+	do !umfw values !unmapFW
+		!fws.append(!umfw)
+	enddo
+enddo
+
+!fwsList = !fws.evaluate(object BLOCK(|!fws[!evalIndex].namn|))
+!outputFile = object file(|C:\Temp\UnmappedFRMW.txt|)
+!outputFile.writeFile(|WRITE|,!fwsList)
